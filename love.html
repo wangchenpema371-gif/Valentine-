@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #ffd6e7, #fff);
+    overflow: hidden;
+  }
+  .card {
+    width: 92%;
+    max-width: 380px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 24px;
+    padding: 18px 18px 24px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .top-photo {
+    width: 100%;
+    height: 180px;
+    border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+    margin-bottom: 12px;
+  }
+  .top-photo.no-mode {
+    height: 130px;
+    object-fit: contain;
+    background: #fff;
+    padding: 8px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    color: #ff2f6e;
+    font-size: 23px;
+    margin: 6px 0 14px;
+  }
+  .buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  button {
+    padding: 12px 22px; border-radius: 999px; border: none;
+    font-size: 15px; cursor: pointer; transition: 0.25s;
+  }
+  .yes { background: linear-gradient(135deg, #ff4f8b, #ff2f6e); color: #fff; }
+  .def-yes { background: linear-gradient(135deg, #ff9ac2, #ff5fa2); color: #fff; }
+  .no { background: #666; color: #fff; }
+  button:hover { transform: scale(1.06); }
+  #message { margin-top: 12px; font-size: 14px; line-height: 1.7; }
+  .photo-wrap { display: flex; gap: 12px; justify-content: center; margin-top: 14px; }
+  .photo-wrap img {
+    width: 130px; height: 170px; object-fit: cover; border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+  }
+
+  .timeline { display: none; }
+  .timeline img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    border-radius: 16px;
+    background: #fff;
+    padding: 6px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+  }
+  .note {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    font-style: italic;
+  }
+
+  .butterfly, .flower, .star {
+    position: fixed;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .butterfly { font-size: 22px; animation: fly 7s linear infinite; }
+  .flower { font-size: 22px; animation: bloom 4s ease-in-out infinite; }
+  .star { font-size: 14px; animation: twinkle 3s ease-in-out infinite; }
+
+  @keyframes fly {
+    0% { transform: translateY(110vh); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-120vh) translateX(120px); opacity: 0; }
+  }
+  @keyframes bloom {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0.2; transform: scale(0.6); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <img id="topImage" class="top-photo" src="https://i.imgur.com/FLdK1pk.jpg">
+
+  <h1 id="question">Tshering Uden, will you be my Valentine? 💝</h1>
+
+  <div class="buttons" id="btnWrap">
+    <button class="yes" onclick="yesClick()">Yes 💕</button>
+    <button class="no" onclick="noClick()">No 💔</button>
+  </div>
+
+  <div id="message"></div>
+
+  <div class="timeline" id="timeline">
+    <img id="timelineImg">
+    <div class="note" id="timelineNote"></div>
+    <button class="yes" onclick="nextMemory()">Next 💞</button>
+  </div>
+
+  <audio id="flute" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c66e62f6b.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const memories = [
+  { img: "https://i.imgur.com/QHS3zaV.jpg", note: "Remember our first photo together? I was so hesitant, but I asked you anyway — and it turned out so beautiful that it became my wallpaper. 🥺" },
+  { img: "https://i.imgur.com/rZNFnI6.jpg", note: "I was always lazy to go to Buddha Point, but with you, I somehow made it. Our first time there together — I felt blessed and loved, baby. 🤍" },
+  { img: "https://i.imgur.com/ncorMQp.jpg", note: "I never liked socializing, but with you, it felt easy and beautiful. Our first time at Changyul Park — it felt like home. 🫶🏻" },
+  { img: "https://i.imgur.com/wk27lls.jpg", note: "I never thought someone could impact my life so positively that I’d enjoy visiting holy places. My first time with you at Dechenphu… and remember the GAWADUGO! 😆❤️" },
+  { img: "https://i.imgur.com/8TivhJe.jpg", note: "You deserve a whole garden, but all I could afford was a single flower — and yet you made it feel so special. 🥹" },
+  { img: "https://i.imgur.com/u0TWe30.jpg", note: "I never thought someone could love me so much that I’d feel like a married husband, and you my wife. Our first Tshechu together — we had so much fun, right baby? 😁" },
+  { img: "https://i.imgur.com/m8k8327.jpg", note: "The little babies I bought for you — I hope whenever you see them, they remind you of me, and remind you that you are loved and enough. 🫶🏻" },
+  { img: "https://i.imgur.com/jHPZk4S.jpg", note: "The bracelets we bought to remind ourselves that there is no giving up on each other — no matter what. A promise to stay committed. ❤️" },
+  { img: "https://i.imgur.com/h48Y3Fv.jpg", note: "I was never excited about anyone’s birthday — not even mine — and then you came and everything changed. I hope I made your day special, baby. 😙" },
+  { img: "https://i.imgur.com/B2La3Nx.jpg", note: "It’s funny how we talk about saving money, but whenever we meet, we end up eating like crazy. 🤣" },
+  { img: "https://i.imgur.com/t8bDkjC.jpg", note: "Meeting your mother during the peace prayer was such a beautiful moment. I truly wanted to win her heart and show her that her daughter is in good hands. 😩" },
+  { img: "https://i.imgur.com/neMWfl7.jpg", note: "Every time I had to drop you, there was this ache in my heart — wishing the road would never end, wishing for just a few more minutes with you. 🥹" },
+  { img: "https://i.imgur.com/la6O4zB.jpg", note: "Our last photo at Lungtenphu before you left to meet Ama and take care of her. 🥹" },
+  { img: "https://i.imgur.com/4NLzSJW.png", note: "Even with distance between us, our love stayed strong and firm. We will always choose each other. I wish to celebrate every Valentine’s Day with you, baby. ❤️" }
+];
+let idx = 0;
+
+function noClick() {
+  const img = document.getElementById("topImage");
+  img.src = "https://i.imgur.com/XdnYiGK.png";
+  img.classList.add("no-mode");
+  document.getElementById("btnWrap").innerHTML = `
+    <button class="yes" onclick="yesClick()">Yes 💕</button>
+    <button class="def-yes" onclick="yesClick()">Definitely Yes 😘</button>
+  `;
+  document.getElementById("message").innerHTML = `<p>🥺 Aww… don’t break my heart. Try again? 💔</p>`;
+}
+
+function yesClick() {
+  document.getElementById("topImage").style.display = "none";
+  document.getElementById("question").style.display = "none";
+  document.getElementById("btnWrap").style.display = "none";
+
+  document.getElementById("message").innerHTML = `
+    <p><strong>From your Valentine, Pema Wangchen Wangdi 💌</strong></p>
+    <p>
+      Sometimes times are hard, but you will always have me, baby.  
+      I promise to love you and protect you in every moment to come.  
+      When you’re low, let me be your cheerleader.  
+      When you fall, let me pull you back up.  
+      Let’s grow together in wealth and love. 🤍
+    </p>
+    <div class="photo-wrap">
+      <img src="https://i.imgur.com/mYfpbJE.jpg">
+      <img src="https://i.imgur.com/HTUb1ms.png">
+    </div>
+    <br>
+    <button class="yes" onclick="startTimeline()">Memories Timeline 📸</button>
+  `;
+
+  document.getElementById("flute").play();
+  startEffects();
+}
+
+function startTimeline() {
+  document.getElementById("message").style.display = "none";
+  document.getElementById("timeline").style.display = "block";
+  showMemory();
+}
+
+function showMemory() {
+  document.getElementById("timelineImg").src = memories[idx].img;
+  document.getElementById("timelineNote").innerText = memories[idx].note;
+}
+
+function nextMemory() {
+  idx++;
+  if (idx < memories.length) {
+    showMemory();
+  } else {
+    document.getElementById("timeline").innerHTML = `
+      <h2 style="color:#ff2f6e;font-family:Playfair Display,serif;">I love you, baby ❤️</h2>
+      <p style="font-size:14px;">Thank you for walking this journey with me.</p>
+      <p style="font-size:12px;">You can close this page now 🤍</p>
+    `;
+  }
+}
+
+function startEffects() {
+  setInterval(() => spawn("🦋","butterfly",7000), 1200);
+  setInterval(() => spawn("🌸","flower",4000), 1000);
+  setInterval(() => spawn("✨","star",3000), 800);
+}
+
+function spawn(emoji, cls, life) {
+  const el = document.createElement("div");
+  el.className = cls;
+  el.innerText = emoji;
+  el.style.left = Math.random()*100+"vw";
+  el.style.top = Math.random()*100+"vh";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), life);
+}
+</script>
+
+</body>
+</html>
